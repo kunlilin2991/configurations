@@ -96,6 +96,30 @@ for i = 1, 9 do
 end
 
 -- ==============================================
+-- 功能键：把 F2 让给 Neovim(开 agent 终端)
+-- WezTerm 内置 F2 = 重命名 tab，这里解绑并改到 F12
+-- ==============================================
+-- 显式把 F2 作为按键序列发给终端内程序(Neovim),不让 WezTerm 处理
+table.insert(config.keys, {
+	key = "F2",
+	mods = "NONE",
+	action = act.SendKey({ key = "F2", mods = "NONE" }),
+})
+table.insert(config.keys, {
+	key = "F12",
+	mods = "NONE",
+	action = act.PromptInputLine({
+		description = "重命名当前 tab",
+		initial_value = "",
+		action = wezterm.action_callback(function(window, pane, line)
+			if line and line ~= "" then
+				window:active_tab():set_title(line)
+			end
+		end),
+	}),
+})
+
+-- ==============================================
 -- 鼠标
 -- ==============================================
 -- 右键粘贴
